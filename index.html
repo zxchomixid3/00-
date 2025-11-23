@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>00NexusByte</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Space+Grotesk:wght@300;400&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap');
+
+        :root {
+            --dark-bg: #0a0000;
+            --parchment: #1a0000;
+            --blood: #b01e1e;
+            --neon-red: #ff2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--dark-bg);
+            font-family: 'Space Grotesk', sans-serif;
+            color: #d6c0b8;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(26, 0, 0, 0.5) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(26, 0, 0, 0.4) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--blood);
+            letter-spacing: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 3px solid var(--blood);
+            display: inline-block;
+            animation: typing 3s steps(16) 1s forwards, blink 1s infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink {
+            0%, 100% { border-color: var(--blood); }
+            50% { border-color: transparent; }
+        }
+
+        .quill {
+            position: absolute;
+            top: 50%;
+            right: -40px;
+            transform: translateY(-50%) rotate(-20deg);
+            width: 30px;
+            height: 30px;
+            background: url('image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23b01e1e" d="M21.71 3.29a1 1 0 0 0-1.42 0l-16 16a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l16-16a1 1 0 0 0 0-1.42z"/></svg>') no-repeat center;
+            background-size: contain;
+            animation: quill-move 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes quill-move {
+            0% { transform: translateY(-50%) rotate(-25deg); }
+            100% { transform: translateY(-50%) rotate(-15deg); }
+        }
+
+        .subtitle {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            color: var(--neon-red);
+            opacity: 0;
+            animation: fadeIn 2s 4s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        nav {
+            margin: 40px 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #d6c0b8;
+            text-decoration: none;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 5px 10px;
+            transition: color 0.3s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--neon-red);
+            transition: width 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--neon-red);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .lang-switch {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        .lang-btn {
+            background: rgba(26, 0, 0, 0.6);
+            border: 1px solid rgba(176, 30, 30, 0.3);
+            color: var(--blood);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Space Grotesk', sans-serif;
+            white-space: nowrap;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 42, 42, 0.1);
+            border-color: var(--neon-red);
+            color: var(--neon-red);
+        }
+
+        .lang-btn.active {
+            background: var(--blood);
+            color: #0a0000;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(255, 42, 42, 0.5);
+        }
+
+        .section {
+            margin: 80px 0;
+            padding: 40px;
+            background: rgba(26, 0, 0, 0.5);
+            border: 1px solid rgba(176, 30, 30, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+        }
+
+        .section h2 {
+            color: var(--blood);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .section p {
+            margin-bottom: 20px;
+            color: #d6c0b8;
+        }
+
+        .source-text {
+            margin: 40px 0;
+            padding: 25px;
+            background: rgba(10, 0, 0, 0.7);
+            border-left: 4px solid var(--blood);
+            border-right: 4px solid var(--blood);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--blood);
+            text-align: center;
+            letter-spacing: 1px;
+            border-radius: 0 12px 12px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .source-text::before {
+            content: "✧";
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: flicker 3s infinite;
+        }
+
+        .source-text::after {
+            content: "✧";
+            position: absolute;
+            bottom: -10px;
+            right: 15px;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: flicker 3s infinite 0.5s;
+        }
+
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 0.2; }
+            20%, 22%, 24%, 55% { opacity: 0.8; }
+        }
+
+        /* Карточки ноутбуков */
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .artifact-card {
+            background: url('image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="500" viewBox="0 0 300 500"><rect width="300" height="500" fill="%231a0000" opacity="0.4"/><path d="M0,0 L300,500 M300,0 L0,500" stroke="%233a0000" stroke-width="0.5" opacity="0.1"/></svg>');
+            backdrop-filter: blur(3px);
+            border: 1px solid rgba(176, 30, 30, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            width: 300px;
+            color: #e0d6c3;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .artifact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 42, 42, 0.05), transparent);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .artifact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            border-color: var(--neon-red);
+        }
+
+        .artifact-card:hover::before {
+            opacity: 1;
+        }
+
+        .artifact-card h3 {
+            color: var(--blood);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+            border-bottom: 1px solid rgba(176, 30, 30, 0.3);
+            padding-bottom: 8px;
+        }
+
+        .laptop-img {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .artifact-card:hover .laptop-img {
+            transform: scale(1.03);
+            box-shadow: 0 4px 15px rgba(255, 42, 42, 0.4);
+        }
+
+        .artifact-card p {
+            margin-bottom: 6px;
+            line-height: 1.5;
+            color: #ccc;
+        }
+
+        .price {
+            color: var(--neon-red);
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* Секретная метка контактов */
+        .contact-secret {
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(10, 0, 0, 0.5);
+            border-left: 3px solid var(--neon-red);
+            border-right: 3px solid var(--neon-red);
+            border-radius: 0 8px 8px 0;
+            font-family: 'Playfair Display', serif;
+            color: var(--blood);
+            font-size: 1rem;
+            text-align: center;
+            border: 1px dashed rgba(255, 42, 42, 0.2);
+        }
+
+        .contact-secret p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .contact-secret p strong {
+            color: #d6c0b8;
+        }
+
+        .contact-secret p em {
+            color: var(--neon-red);
+            font-style: italic;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            display: block;
+            margin-top: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* Карта как артефакт */
+        .map-artifact {
+            margin-top: 40px;
+            padding: 25px;
+            background: url('image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 400 300"><rect width="400" height="300" fill="%231a0000" opacity="0.4"/><path d="M0,0 L400,300 M400,0 L0,300" stroke="%233a0000" stroke-width="0.5" opacity="0.1"/></svg>');
+            border: 1px solid rgba(176, 30, 30, 0.3);
+            border-radius: 12px;
+            margin: 40px 0;
+            box-shadow: 0 0 30px rgba(255, 42, 42, 0.1);
+            overflow: hidden;
+        }
+
+        .map-artifact p {
+            margin-bottom: 15px;
+            text-align: center;
+            color: #d6c0b8;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+        }
+
+        .map-artifact iframe {
+            width: 100%;
+            height: 300px;
+            border: 1px solid rgba(255, 42, 42, 0.3);
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .map-artifact iframe:hover {
+            transform: scale(1.01);
+            box-shadow: 0 0 40px rgba(255, 42, 42, 0.5);
+        }
+
+        .map-artifact iframe:focus {
+            outline: none;
+        }
+
+        /* Стили для документации */
+        .docs-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .doc-card {
+            background: url('image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="250" height="200" viewBox="0 0 250 200"><rect width="250" height="200" fill="%231a0000" opacity="0.5"/><path d="M0,0 L250,200 M250,0 L0,200" stroke="%233a0000" stroke-width="0.5" opacity="0.1"/></svg>');
+            backdrop-filter: blur(3px);
+            border: 1px solid rgba(176, 30, 30, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            width: 220px;
+            color: #d6c0b8;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .doc-card h3 {
+            color: var(--blood);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .doc-card p {
+            margin: 6px 0;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* Стиль для фото сотрудников */
+        .staff-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 1px solid rgba(255, 42, 42, 0.3);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .doc-card:hover .staff-img {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255, 42, 42, 0.4);
+        }
+
+        /* Стили для документов */
+        .archive-docs {
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(26, 0, 0, 0.5);
+            border: 1px solid rgba(176, 30, 30, 0.1);
+            border-radius: 12px;
+        }
+
+        .scroll-doc {
+            background: url('image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect width="100%" height="100%" fill="%231a0000" opacity="0.4"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%233a0000" stroke-width="0.5" opacity="0.1"/></svg>');
+            border: 1px solid rgba(176, 30, 30, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            color: #d6c0b8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-doc h3 {
+            color: var(--blood);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(176, 30, 30, 0.3);
+            padding-bottom: 8px;
+        }
+
+        .scroll-doc p, .scroll-doc ul, .scroll-doc ol {
+            margin-bottom: 10px;
+        }
+
+        .scroll-doc em {
+            color: var(--neon-red);
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #880000;
+            font-size: 0.9rem;
+            margin-top: 60px;
+        }
+
+        .lang-zh {
+            font-family: 'Noto Sans SC', 'Space Grotesk', sans-serif;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--neon-red);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(calc((var(--x) - 0.5) * 100vw));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Анимация частиц -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+
+        <!-- Переключатель языков -->
+        <div class="lang-switch">
+            <button class="lang-btn active" data-lang="ru">Русский</button>
+            <button class="lang-btn" data-lang="kk">Қазақша</button>
+            <button class="lang-btn" data-lang="en">English</button>
+            <button class="lang-btn" data-lang="zh">中文</button>
+        </div>
+
+        <header>
+            <div class="logo-container">
+                <h1 class="logo">00NexusByte</h1>
+                <div class="quill"></div>
+            </div>
+            <p class="subtitle" id="subtitle">Где древняя эстетика встречает будущее</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#about" id="nav-about">О компании</a></li>
+                <li><a href="#products" id="nav-products">Наши ноутбуки</a></li>
+                <li><a href="#documentation" id="nav-docs">Документация</a></li>
+                <li><a href="#accounting" id="nav-accounting">Бухгалтерия</a></li>
+                <li><a href="#contact" id="nav-contact">Контакты</a></li>
+            </ul>
+        </nav>
+
+        <section id="about" class="section">
+            <h2 id="about-title">О нас</h2>
+            <p id="about-text1">00NexusByte — это не просто производитель ноутбуков. Мы — цифровая манускриптная лаборатория, где каждая деталь создаётся вручную, с уважением к прошлому и верой в будущее.</p>
+            <p id="about-text2">Наши устройства — мост между эпохами. Они работают на современных процессорах, но вдохновлены старинными механизмами, где каждое движение — часть ритуала.</p>
+            
+            <!-- Тайный манускрипт -->
+            <div class="source-text">
+                <p><em>*in my * ! +:) darkest hour ok ! chaos ensues blood pours :( 💕 from the ! sky and my ++ tears darken ++ to red i ^*</em></p>
+            </div>
+        </section>
+
+        <section id="products" class="section">
+            <h2 id="products-title">Наши ноутбуки</h2>
+            <p id="products-subtext">Каждый экземпляр — как артефакт из будущего. Изготовлен вручную, с уважением к детали и времени.</p>
+
+            <div class="cards-container">
+                <!-- Карточка 1 -->
+                <div class="artifact-card">
+                    <h3>Dell XPS 13 9315</h3>
+                    <img src="https://i.postimg.cc/g0dCKL4J/1762790396.png" alt="Dell XPS 13 9315" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Intel Core i7-1250U</p>
+                    <p><strong>Ядра/Потоки:</strong> 10/12</p>
+                    <p><strong>Частота:</strong> 3.1 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 16 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> LPDDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 512 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> Intel Iris Xe</p>
+                    <p><strong>VRAM:</strong> —</p>
+                    <p><strong>Диагональ:</strong> 13.4"</p>
+                    <p><strong>Разрешение:</strong> 1920×1200</p>
+                    <p><strong>Тип матрицы:</strong> IPS</p>
+                    <p><strong>Частота:</strong> 60 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 1.2 кг</p>
+                    <p><strong>Батарея:</strong> 55 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, Thunderbolt 4</p>
+                    <p><strong>Дополнительно:</strong> Сенсорный экран</p>
+                    <p class="price">2 000 ₽</p>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="artifact-card">
+                    <h3>MacBook Air M2</h3>
+                    <img src="https://i.postimg.cc/63DNJWCt/1762791221.png" alt="MacBook Air M2" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Apple M2</p>
+                    <p><strong>Ядра/Потоки:</strong> 8/8</p>
+                    <p><strong>Частота:</strong> 3.5 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 16 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> Unified</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 512 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> Apple M2 GPU</p>
+                    <p><strong>VRAM:</strong> 8 ГБ</p>
+                    <p><strong>Диагональ:</strong> 13.6"</p>
+                    <p><strong>Разрешение:</strong> 2560×1664</p>
+                    <p><strong>Тип матрицы:</strong> Liquid Retina</p>
+                    <p><strong>Частота:</strong> 60 Гц</p>
+                    <p><strong>ОС:</strong> macOS</p>
+                    <p><strong>Вес:</strong> 1.24 кг</p>
+                    <p><strong>Батарея:</strong> 52.6 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C (2)</p>
+                    <p><strong>Дополнительно:</strong> Безвентиляторный</p>
+                    <p class="price">3 000 ₽</p>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="artifact-card">
+                    <h3>ThinkPad X1 Carbon</h3>
+                    <img src="https://i.postimg.cc/DySbPBwW/1762791950.png" alt="ThinkPad X1 Carbon" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Intel Core i7-1365U</p>
+                    <p><strong>Ядра/Потоки:</strong> 10/12</p>
+                    <p><strong>Частота:</strong> 3.6 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 16 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> LPDDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 1024 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> Intel Iris Xe</p>
+                    <p><strong>VRAM:</strong> —</p>
+                    <p><strong>Диагональ:</strong> 14.0"</p>
+                    <p><strong>Разрешение:</strong> 1920×1200</p>
+                    <p><strong>Тип матрицы:</strong> IPS</p>
+                    <p><strong>Частота:</strong> 60 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 1.12 кг</p>
+                    <p><strong>Батарея:</strong> 57 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI, RJ45</p>
+                    <p><strong>Дополнительно:</strong> MIL-STD-810H</p>
+                    <p class="price">5 000 ₽</p>
+                </div>
+
+                <!-- Карточка 4 -->
+                <div class="artifact-card">
+                    <h3>HP Spectre x360 14</h3>
+                    <img src="https://i.postimg.cc/J7DkbpnX/1762791729.png" alt="HP Spectre x360 14" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Intel Core i7-1355U</p>
+                    <p><strong>Ядра/Потоки:</strong> 10/12</p>
+                    <p><strong>Частота:</strong> 3.7 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 16 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> LPDDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 1024 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> Intel Iris Xe</p>
+                    <p><strong>VRAM:</strong> —</p>
+                    <p><strong>Диагональ:</strong> 13.5"</p>
+                    <p><strong>Разрешение:</strong> 3000×2000</p>
+                    <p><strong>Тип матрицы:</strong> OLED</p>
+                    <p><strong>Частота:</strong> 60 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 1.49 кг</p>
+                    <p><strong>Батарея:</strong> 66 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI, microSD</p>
+                    <p><strong>Дополнительно:</strong> 2-в-1</p>
+                    <p class="price">7 000 ₽</p>
+                </div>
+
+                <!-- Карточка 5 -->
+                <div class="artifact-card">
+                    <h3>ASUS ZenBook 14X</h3>
+                    <img src="https://i.postimg.cc/VLX0h5Xn/1762791950.png" alt="ASUS ZenBook 14X" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Intel Core i9-13900H</p>
+                    <p><strong>Ядра/Потоки:</strong> 14/20</p>
+                    <p><strong>Частота:</strong> 2.6 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 32 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> DDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 1024 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> RTX 3050</p>
+                    <p><strong>VRAM:</strong> 6 ГБ</p>
+                    <p><strong>Диагональ:</strong> 14.5"</p>
+                    <p><strong>Разрешение:</strong> 2880×1800</p>
+                    <p><strong>Тип матрицы:</strong> OLED</p>
+                    <p><strong>Частота:</strong> 90 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 1.7 кг</p>
+                    <p><strong>Батарея:</strong> 70 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI 2.1</p>
+                    <p><strong>Дополнительно:</strong> Цифровая клавиатура</p>
+                    <p class="price">5 500 ₽</p>
+                </div>
+
+                <!-- Карточка 6 -->
+                <div class="artifact-card">
+                    <h3>Acer Swift 3</h3>
+                    <img src="https://i.postimg.cc/7LkGD4Mm/1762792156.png" alt="Acer Swift 3" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> AMD Ryzen 7 7730U</p>
+                    <p><strong>Ядра/Потоки:</strong> 8/16</p>
+                    <p><strong>Частота:</strong> 2.0 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 16 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> DDR4</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 512 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> AMD Radeon</p>
+                    <p><strong>VRAM:</strong> —</p>
+                    <p><strong>Диагональ:</strong> 14.0"</p>
+                    <p><strong>Разрешение:</strong> 1920×1080</p>
+                    <p><strong>Тип матрицы:</strong> IPS</p>
+                    <p><strong>Частота:</strong> 60 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 1.21 кг</p>
+                    <p><strong>Батарея:</strong> 56 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, USB-A, HDMI</p>
+                    <p><strong>Дополнительно:</strong> Алюминий</p>
+                    <p class="price">7 777 ₽</p>
+                </div>
+
+                <!-- Карточка 7 -->
+                <div class="artifact-card">
+                    <h3>Surface Laptop 5</h3>
+                    <img src="https://i.postimg.cc/QCHVSdsP/1762792353.png" alt="Surface Laptop 5" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Intel Core i7-1255U</p>
+                    <p><strong>Ядра/Потоки:</strong> 10/12</p>
+                    <p><strong>Частота:</strong> 3.7 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 16 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> LPDDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 512 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> Intel Iris Xe</p>
+                    <p><strong>VRAM:</strong> —</p>
+                    <p><strong>Диагональ:</strong> 13.5"</p>
+                    <p><strong>Разрешение:</strong> 2256×1504</p>
+                    <p><strong>Тип матрицы:</strong> PixelSense</p>
+                    <p><strong>Частота:</strong> 60 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 1.27 кг</p>
+                    <p><strong>Батарея:</strong> 47.4 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, USB-A</p>
+                    <p><strong>Дополнительно:</strong> Сенсорный экран</p>
+                    <p class="price">9 999 ₽</p>
+                </div>
+
+                <!-- Карточка 8 -->
+                <div class="artifact-card">
+                    <h3>MSI Summit E13 Flip</h3>
+                    <img src="https://i.postimg.cc/RhyhYxZw/1762792526.png" alt="MSI Summit E13 Flip" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Intel Core i7-1260P</p>
+                    <p><strong>Ядра/Потоки:</strong> 12/16</p>
+                    <p><strong>Частота:</strong> 2.1 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 16 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> LPDDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 1024 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> Intel Iris Xe</p>
+                    <p><strong>VRAM:</strong> —</p>
+                    <p><strong>Диагональ:</strong> 13.3"</p>
+                    <p><strong>Разрешение:</strong> 1920×1080</p>
+                    <p><strong>Тип матрицы:</strong> IPS</p>
+                    <p><strong>Частота:</strong> 60 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 1.5 кг</p>
+                    <p><strong>Батарея:</strong> 62 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI, microSD</p>
+                    <p><strong>Дополнительно:</strong> 2-в-1</p>
+                    <p class="price">9 909 ₽</p>
+                </div>
+
+                <!-- Карточка 9 -->
+                <div class="artifact-card">
+                    <h3>Lenovo Yoga 9i</h3>
+                    <img src="https://i.postimg.cc/15VfqXWh/1762792760.png" alt="Lenovo Yoga 9i" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Intel Core i7-1360P</p>
+                    <p><strong>Ядра/Потоки:</strong> 12/16</p>
+                    <p><strong>Частота:</strong> 2.2 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 16 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> LPDDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 1024 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> Intel Iris Xe</p>
+                    <p><strong>VRAM:</strong> —</p>
+                    <p><strong>Диагональ:</strong> 14.0"</p>
+                    <p><strong>Разрешение:</strong> 3840×2400</p>
+                    <p><strong>Тип матрицы:</strong> OLED</p>
+                    <p><strong>Частота:</strong> 90 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 1.58 кг</p>
+                    <p><strong>Батарея:</strong> 71 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI</p>
+                    <p><strong>Дополнительно:</strong> Вращающийся экран</p>
+                    <p class="price">1 111 ₽</p>
+                </div>
+
+                <!-- Карточка 10 -->
+                <div class="artifact-card">
+                    <h3>Dell Inspiron 16 Plus</h3>
+                    <img src="https://i.postimg.cc/XvLJbCYm/1762792994.png" alt="Dell Inspiron 16 Plus" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Intel Core i7-13620H</p>
+                    <p><strong>Ядра/Потоки:</strong> 10/16</p>
+                    <p><strong>Частота:</strong> 2.4 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 32 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> DDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 1024 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> RTX 4060</p>
+                    <p><strong>VRAM:</strong> 8 ГБ</p>
+                    <p><strong>Диагональ:</strong> 16.0"</p>
+                    <p><strong>Разрешение:</strong> 3072×1920</p>
+                    <p><strong>Тип матрицы:</strong> IPS</p>
+                    <p><strong>Частота:</strong> 60 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 2.05 кг</p>
+                    <p><strong>Батарея:</strong> 86 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI 2.1</p>
+                    <p><strong>Дополнительно:</strong> Цветной экран</p>
+                    <p class="price">1 000 ₽</p>
+                </div>
+
+                <!-- Карточка 11 -->
+                <div class="artifact-card">
+                    <h3>ASUS ROG Zephyrus G14</h3>
+                    <img src="https://i.postimg.cc/YqktpxvP/1762793195.png" alt="ASUS ROG Zephyrus G14" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> AMD Ryzen 9 7940HS</p>
+                    <p><strong>Ядра/Потоки:</strong> 8/16</p>
+                    <p><strong>Частота:</strong> 4.0 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 32 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> DDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 1024 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> RTX 4060</p>
+                    <p><strong>VRAM:</strong> 8 ГБ</p>
+                    <p><strong>Диагональ:</strong> 14.0"</p>
+                    <p><strong>Разрешение:</strong> 2560×1600</p>
+                    <p><strong>Тип матрицы:</strong> OLED</p>
+                    <p><strong>Частота:</strong> 120 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 1.72 кг</p>
+                    <p><strong>Батарея:</strong> 73 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI 2.1</p>
+                    <p><strong>Дополнительно:</strong> Игровой</p>
+                    <p class="price">4 000 ₽</p>
+                </div>
+
+                <!-- Карточка 12 -->
+                <div class="artifact-card">
+                    <h3>HP Envy 16</h3>
+                    <img src="https://i.postimg.cc/nLs1CBXX/1762793465.png" alt="HP Envy 16" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Intel Core i9-13900H</p>
+                    <p><strong>Ядра/Потоки:</strong> 14/20</p>
+                    <p><strong>Частота:</strong> 2.6 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 32 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> DDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 2048 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> RTX 4070</p>
+                    <p><strong>VRAM:</strong> 8 ГБ</p>
+                    <p><strong>Диагональ:</strong> 16.0"</p>
+                    <p><strong>Разрешение:</strong> 3840×2400</p>
+                    <p><strong>Тип матрицы:</strong> OLED</p>
+                    <p><strong>Частота:</strong> 120 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 2.1 кг</p>
+                    <p><strong>Батарея:</strong> 97 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI 2.1</p>
+                    <p><strong>Дополнительно:</strong> Подсветка</p>
+                    <p class="price">8 000 ₽</p>
+                </div>
+
+                <!-- Карточка 13 -->
+                <div class="artifact-card">
+                    <h3>MacBook Pro 14 M3</h3>
+                    <img src="https://i.postimg.cc/zf9FWvW1/1762793739.png" alt="MacBook Pro 14 M3" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Apple M3</p>
+                    <p><strong>Ядра/Потоки:</strong> 8/8</p>
+                    <p><strong>Частота:</strong> 4.05 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 16 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> Unified</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 512 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> Apple M3 GPU</p>
+                    <p><strong>VRAM:</strong> 10 ГБ</p>
+                    <p><strong>Диагональ:</strong> 14.2"</p>
+                    <p><strong>Разрешение:</strong> 3024×1964</p>
+                    <p><strong>Тип матрицы:</strong> Mini-LED</p>
+                    <p><strong>Частота:</strong> 120 Гц</p>
+                    <p><strong>ОС:</strong> macOS</p>
+                    <p><strong>Вес:</strong> 1.6 кг</p>
+                    <p><strong>Батарея:</strong> 70 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C (3), HDMI</p>
+                    <p><strong>Дополнительно:</strong> Face ID</p>
+                    <p class="price">1 500 ₽</p>
+                </div>
+
+                <!-- Карточка 14 -->
+                <div class="artifact-card">
+                    <h3>Lenovo Legion 5 Pro</h3>
+                    <img src="https://i.postimg.cc/L5SkCWxM/1762794014.png" alt="Lenovo Legion 5 Pro" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> AMD Ryzen 7 7745HX</p>
+                    <p><strong>Ядра/Потоки:</strong> 8/16</p>
+                    <p><strong>Частота:</strong> 3.6 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 32 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> DDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 1024 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> RTX 4070</p>
+                    <p><strong>VRAM:</strong> 8 ГБ</p>
+                    <p><strong>Диагональ:</strong> 16.0"</p>
+                    <p><strong>Разрешение:</strong> 2560×1600</p>
+                    <p><strong>Тип матрицы:</strong> IPS</p>
+                    <p><strong>Частота:</strong> 165 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 2.52 кг</p>
+                    <p><strong>Батарея:</strong> 80 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI 2.1</p>
+                    <p><strong>Дополнительно:</strong> Игровая клавиатура</p>
+                    <p class="price">8 888 ₽</p>
+                </div>
+
+                <!-- Карточка 15 -->
+                <div class="artifact-card">
+                    <h3>Acer Predator Helios 16</h3>
+                    <img src="https://i.postimg.cc/tC2dk2PL/1762794468.png" alt="Acer Predator Helios 16" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Intel Core i9-13900HX</p>
+                    <p><strong>Ядра/Потоки:</strong> 24/32</p>
+                    <p><strong>Частота:</strong> 2.2 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 32 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> DDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 1024 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> RTX 4080</p>
+                    <p><strong>VRAM:</strong> 12 ГБ</p>
+                    <p><strong>Диагональ:</strong> 16.0"</p>
+                    <p><strong>Разрешение:</strong> 2560×1600</p>
+                    <p><strong>Тип матрицы:</strong> IPS</p>
+                    <p><strong>Частота:</strong> 165 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 2.6 кг</p>
+                    <p><strong>Батарея:</strong> 90 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI 2.1</p>
+                    <p><strong>Дополнительно:</strong> Мощное охлаждение</p>
+                    <p class="price">6 666 ₽</p>
+                </div>
+
+                <!-- Карточка 16 -->
+                <div class="artifact-card">
+                    <h3>Razer Blade 14</h3>
+                    <img src="https://i.postimg.cc/8FNFH2NL/1762794523.png" alt="Razer Blade 14" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> AMD Ryzen 9 7940HS</p>
+                    <p><strong>Ядра/Потоки:</strong> 8/16</p>
+                    <p><strong>Частота:</strong> 4.0 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 32 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> DDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 1024 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> RTX 4070</p>
+                    <p><strong>VRAM:</strong> 8 ГБ</p>
+                    <p><strong>Диагональ:</strong> 14.0"</p>
+                    <p><strong>Разрешение:</strong> 2560×1600</p>
+                    <p><strong>Тип матрицы:</strong> OLED</p>
+                    <p><strong>Частота:</strong> 165 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 1.8 кг</p>
+                    <p><strong>Батарея:</strong> 73.6 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI 2.1</p>
+                    <p><strong>Дополнительно:</strong> Алюминиевый корпус</p>
+                    <p class="price">2 222 ₽</p>
+                </div>
+
+                <!-- Карточка 17 -->
+                <div class="artifact-card">
+                    <h3>MSI Stealth 16 Studio</h3>
+                    <img src="https://i.postimg.cc/q7C8krFD/1762794685.png" alt="MSI Stealth 16 Studio" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Intel Core i9-13900H</p>
+                    <p><strong>Ядра/Потоки:</strong> 14/20</p>
+                    <p><strong>Частота:</strong> 2.6 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 32 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> DDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 2048 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> RTX 4080</p>
+                    <p><strong>VRAM:</strong> 12 ГБ</p>
+                    <p><strong>Диагональ:</strong> 16.0"</p>
+                    <p><strong>Разрешение:</strong> 2560×1600</p>
+                    <p><strong>Тип матрицы:</strong> IPS</p>
+                    <p><strong>Частота:</strong> 240 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 2.2 кг</p>
+                    <p><strong>Батарея:</strong> 99.9 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI 2.1</p>
+                    <p><strong>Дополнительно:</strong> Для контента</p>
+                    <p class="price">6 789 ₽</p>
+                </div>
+
+                <!-- Карточка 18 -->
+                <div class="artifact-card">
+                    <h3>Huawei MateBook X Pro</h3>
+                    <img src="https://i.postimg.cc/vZCV2jmt/1762794890.png" alt="Huawei MateBook X Pro" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Intel Core i7-1360P</p>
+                    <p><strong>Ядра/Потоки:</strong> 12/16</p>
+                    <p><strong>Частота:</strong> 2.2 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 16 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> LPDDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 1024 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> Intel Iris Xe</p>
+                    <p><strong>VRAM:</strong> —</p>
+                    <p><strong>Диагональ:</strong> 14.2"</p>
+                    <p><strong>Разрешение:</strong> 3120×2160</p>
+                    <p><strong>Тип матрицы:</strong> IPS</p>
+                    <p><strong>Частота:</strong> 90 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 1.26 кг</p>
+                    <p><strong>Батарея:</strong> 56 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI</p>
+                    <p><strong>Дополнительно:</strong> Камера в клавиатуре</p>
+                    <p class="price">1 234 ₽</p>
+                </div>
+
+                <!-- Карточка 19 -->
+                <div class="artifact-card">
+                    <h3>Samsung Galaxy Book3</h3>
+                    <img src="https://i.postimg.cc/02QKkxMQ/1762795061.png" alt="Samsung Galaxy Book3" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Intel Core i7-1360P</p>
+                    <p><strong>Ядра/Потоки:</strong> 12/16</p>
+                    <p><strong>Частота:</strong> 2.2 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 16 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> LPDDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 512 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> Intel Iris Xe</p>
+                    <p><strong>VRAM:</strong> —</p>
+                    <p><strong>Диагональ:</strong> 13.3"</p>
+                    <p><strong>Разрешение:</strong> 2880×1800</p>
+                    <p><strong>Тип матрицы:</strong> AMOLED</p>
+                    <p><strong>Частота:</strong> 60 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 1.29 кг</p>
+                    <p><strong>Батарея:</strong> 65 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI</p>
+                    <p><strong>Дополнительно:</strong> S Pen</p>
+                    <p class="price">3 456 ₽</p>
+                </div>
+
+                <!-- Карточка 20 -->
+                <div class="artifact-card">
+                    <h3>LG Gram 17</h3>
+                    <img src="https://i.postimg.cc/1ts4LZ1v/1762795271.png" alt="LG Gram 17" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Intel Core i7-1360P</p>
+                    <p><strong>Ядра/Потоки:</strong> 12/16</p>
+                    <p><strong>Частота:</strong> 2.2 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 32 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> LPDDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 1024 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> Intel Iris Xe</p>
+                    <p><strong>VRAM:</strong> —</p>
+                    <p><strong>Диагональ:</strong> 17.0"</p>
+                    <p><strong>Разрешение:</strong> 2560×1600</p>
+                    <p><strong>Тип матрицы:</strong> IPS</p>
+                    <p><strong>Частота:</strong> 60 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 1.35 кг</p>
+                    <p><strong>Батарея:</strong> 99.9 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI, RJ45</p>
+                    <p><strong>Дополнительно:</strong> Лёгкий</p>
+                    <p class="price">6 789 ₽</p>
+                </div>
+
+                <!-- Карточка 21 -->
+                <div class="artifact-card">
+                    <h3>MacBook Pro 16 M3 Max</h3>
+                    <img src="https://i.postimg.cc/2jH3XJcm/1762795503.png" alt="MacBook Pro 16 M3 Max" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Apple M3 Max</p>
+                    <p><strong>Ядра/Потоки:</strong> 16/16</p>
+                    <p><strong>Частота:</strong> 4.05 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 64 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> Unified</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 4096 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> M3 Max GPU</p>
+                    <p><strong>VRAM:</strong> 40 ГБ</p>
+                    <p><strong>Диагональ:</strong> 16.2"</p>
+                    <p><strong>Разрешение:</strong> 3456×2234</p>
+                    <p><strong>Тип матрицы:</strong> Mini-LED</p>
+                    <p><strong>Частота:</strong> 120 Гц</p>
+                    <p><strong>ОС:</strong> macOS</p>
+                    <p><strong>Вес:</strong> 2.14 кг</p>
+                    <p><strong>Батарея:</strong> 100 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C (3), HDMI</p>
+                    <p><strong>Дополнительно:</strong> Профессиональный</p>
+                    <p class="price">8 765 ₽</p>
+                </div>
+
+                <!-- Карточка 22 -->
+                <div class="artifact-card">
+                    <h3>Alienware m18</h3>
+                    <img src="https://i.postimg.cc/cHF12gm0/1762795707.png" alt="Alienware m18" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> AMD Ryzen 9 7845HX</p>
+                    <p><strong>Ядра/Потоки:</strong> 12/24</p>
+                    <p><strong>Частота:</strong> 3.0 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 64 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> DDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 4096 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> RTX 4090</p>
+                    <p><strong>VRAM:</strong> 16 ГБ</p>
+                    <p><strong>Диагональ:</strong> 18.0"</p>
+                    <p><strong>Разрешение:</strong> 2560×1440</p>
+                    <p><strong>Тип матрицы:</strong> IPS</p>
+                    <p><strong>Частота:</strong> 165 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 4.14 кг</p>
+                    <p><strong>Батарея:</strong> 99.8 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI 2.1</p>
+                    <p><strong>Дополнительно:</strong> Полноразмерная клавиатура</p>
+                    <p class="price">1 578 ₽</p>
+                </div>
+
+                <!-- Карточка 23 -->
+                <div class="artifact-card">
+                    <h3>ASUS Vivobook Pro 15</h3>
+                    <img src="https://i.postimg.cc/pLKWx1Zk/1762795924.png" alt="ASUS Vivobook Pro 15" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> AMD Ryzen 7 7735HS</p>
+                    <p><strong>Ядра/Потоки:</strong> 8/16</p>
+                    <p><strong>Частота:</strong> 3.2 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 16 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> DDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 512 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> RTX 3050</p>
+                    <p><strong>VRAM:</strong> 4 ГБ</p>
+                    <p><strong>Диагональ:</strong> 15.6"</p>
+                    <p><strong>Разрешение:</strong> 2880×1620</p>
+                    <p><strong>Тип матрицы:</strong> OLED</p>
+                    <p><strong>Частота:</strong> 120 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 1.8 кг</p>
+                    <p><strong>Батарея:</strong> 70 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI</p>
+                    <p><strong>Дополнительно:</strong> хз</p>
+                    <p class="price">9 765 ₽</p>
+                </div>
+
+                <!-- Карточка 24 -->
+                <div class="artifact-card">
+                    <h3>Lenovo IdeaPad Slim 5</h3>
+                    <img src="https://i.postimg.cc/63bwYsW5/1762796160.png" alt="Lenovo IdeaPad Slim 5" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> AMD Ryzen 7 7730U</p>
+                    <p><strong>Ядра/Потоки:</strong> 8/16</p>
+                    <p><strong>Частота:</strong> 2.0 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 16 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> DDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 512 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> AMD Radeon</p>
+                    <p><strong>VRAM:</strong> —</p>
+                    <p><strong>Диагональ:</strong> 15.6"</p>
+                    <p><strong>Разрешение:</strong> 1920×1080</p>
+                    <p><strong>Тип матрицы:</strong> IPS</p>
+                    <p><strong>Частота:</strong> 60 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 1.85 кг</p>
+                    <p><strong>Батарея:</strong> 52.8 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, HDMI</p>
+                    <p><strong>Дополнительно:</strong> Бюджетный</p>
+                    <p class="price">5 467 ₽</p>
+                </div>
+
+                <!-- Карточка 25 -->
+                <div class="artifact-card">
+                    <h3>Surface Laptop Studio</h3>
+                    <img src="https://i.postimg.cc/W4WbfqSp/1763588949.png" alt="Surface Laptop Studio" class="laptop-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 16&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;22&quot; height=&quot;14&quot; rx=&quot;1.5&quot; ry=&quot;1.5&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;1&quot;/><path d=&quot;M4 14 L20 14 M3 15 L21 15&quot; stroke=&quot;%23ff2a2a&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;14.5&quot; r=&quot;0.4&quot; fill=&quot;%23b01e1e&quot;/></svg>';">
+                    <p><strong>Процессор:</strong> Intel Core i7-12700H</p>
+                    <p><strong>Ядра/Потоки:</strong> 14/20</p>
+                    <p><strong>Частота:</strong> 2.3 ГГц</p>
+                    <p><strong>ОЗУ:</strong> 32 ГБ</p>
+                    <p><strong>Тип ОЗУ:</strong> DDR5</p>
+                    <p><strong>Накопитель:</strong> SSD</p>
+                    <p><strong>Объём SSD:</strong> 1024 ГБ</p>
+                    <p><strong>Объём HDD:</strong> —</p>
+                    <p><strong>Видеокарта:</strong> RTX 3050 Ti</p>
+                    <p><strong>VRAM:</strong> 4 ГБ</p>
+                    <p><strong>Диагональ:</strong> 14.4"</p>
+                    <p><strong>Разрешение:</strong> 2400×1600</p>
+                    <p><strong>Тип матрицы:</strong> PixelSense Flow</p>
+                    <p><strong>Частота:</strong> 120 Гц</p>
+                    <p><strong>ОС:</strong> Windows 11</p>
+                    <p><strong>Вес:</strong> 1.8 кг</p>
+                    <p><strong>Батарея:</strong> 66.5 Вт·ч</p>
+                    <p><strong>Порты:</strong> USB-C, USB-A</p>
+                    <p><strong>Дополнительно:</strong> Трансформер</p>
+                    <p class="price">2 244 ₽</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- НОВЫЙ РАЗДЕЛ: ДОКУМЕНТАЦИЯ -->
+        <section id="documentation" class="section">
+            <h2 id="docs-title">Документация</h2>
+            <p id="docs-subtext">Архив сотрудников — имена, вписанные пером в ткань компании.</p>
+
+            <div class="docs-container">
+                <!-- Карточка Кости -->
+                <div class="doc-card">
+                    <h3>Костя</h3>
+                    <p><strong>Фамилия:</strong> Ревнивцев</p>
+                    <p><em>— Мастер кода и молчаливый страж баланса.</em></p>
+                    <img src="https://i.postimg.cc/2jXb9t6M/photo-2025-11-20-20-23-10-jpg-kosa.jpg" alt="Костя Ревнивцев" class="staff-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 250 200&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;248&quot; height=&quot;198&quot; rx=&quot;8&quot; ry=&quot;8&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;2&quot;/><text x=&quot;125&quot; y=&quot;100&quot; font-size=&quot;10&quot; fill=&quot;%23ff2a2a&quot; text-anchor=&quot;middle&quot;>&#x1f5bc;&#xfe0f;</text></svg>';">
+                </div>
+
+                <!-- Карточка Виталия -->
+                <div class="doc-card">
+                    <h3>Виталий</h3>
+                    <p><strong>Фамилия:</strong> Царапкин</p>
+                    <p><em>— Тот, кто пишет ошибки, чтобы потом их исправить. Идеалист с царапинами на пальцах.</em></p>
+                    <img src="https://i.postimg.cc/2Sd5Y9kz/photo-2025-11-20-20-23-02-jpg-ponatno-kto.jpg" alt="Виталий Царапкин" class="staff-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 250 200&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;248&quot; height=&quot;198&quot; rx=&quot;8&quot; ry=&quot;8&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;2&quot;/><text x=&quot;125&quot; y=&quot;100&quot; font-size=&quot;10&quot; fill=&quot;%23ff2a2a&quot; text-anchor=&quot;middle&quot;>&#x1f5bc;&#xfe0f;</text></svg>';">
+                </div>
+
+                <!-- Карточка Даши -->
+                <div class="doc-card">
+                    <h3>Даша</h3>
+                    <p><strong>Фамилия:</strong> Торент</p>
+                    <p><em>— Поток, который не спрашивает разрешения — он просто начинает. Связь, которая не теряет пакеты.</em></p>
+                    <img src="https://i.postimg.cc/xdrLx4sY/photo-2025-04-23-13-22-02-jpg-dasa-torent.jpg" alt="Даша Торент" class="staff-img"
+                         onerror="this.onerror=null; this.src='image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 250 200&quot;><rect x=&quot;1&quot; y=&quot;1&quot; width=&quot;248&quot; height=&quot;198&quot; rx=&quot;8&quot; ry=&quot;8&quot; fill=&quot;%231a0000&quot; stroke=&quot;%23b01e1e&quot; stroke-width=&quot;2&quot;/><text x=&quot;125&quot; y=&quot;100&quot; font-size=&quot;10&quot; fill=&quot;%23ff2a2a&quot; text-anchor=&quot;middle&quot;>&#x1f5bc;&#xfe0f;</text></svg>';">
+                </div>
+            </div>
+        </section>
+
+        <!-- НОВЫЙ РАЗДЕЛ: Внутренние документы -->
+        <section id="internal-docs" class="section">
+            <h2 id="internal-title">Внутренние организационно-распорядительные документы</h2>
+            <p id="internal-subtext">Архив, в котором рождается порядок. Свитки, регулирующие жизнь внутри компании.</p>
+
+            <div class="archive-docs">
+                <!-- Приказы -->
+                <div class="scroll-doc">
+                    <h3 id="orders-title">Приказы</h3>
+                    <p><em id="orders-desc">От Генерального директора</em></p>
+                    <p><strong>Приказ №001/2025</strong><br>
+                    <em>О назначении директора</em><br>
+                    На должность Генерального директора назначается: <strong>Царапкин В.А.</strong></p>
+
+                    <p><strong>Приказ №002/2025</strong><br>
+                    <em>О приёме на работу</em><br>
+                    На должность Главного программиста принят: <strong>Ревнивцев К.И.</strong></p>
+
+                    <p><strong>Приказ №003/2025</strong><br>
+                    <em>О запуске проекта NexusCore</em><br>
+                    Утверждён разработчик: <strong>Торент Д.А.</strong></p>
+
+                    <p><strong>Дата:</strong> 21.11.2025</p>
+                    <p><strong>Подпись:</strong> ___________ /Царапкин В.А./</p>
+                </div>
+
+                <!-- Штатное расписание -->
+                <div class="scroll-doc">
+                    <h3 id="schedule-title">Штатное расписание</h3>
+                    <p><em id="schedule-desc">Форма Т-3</em></p>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                        <tr style="background: rgba(176, 30, 30, 0.1);">
+                            <th id="sched-col-pos">Должность</th>
+                            <th id="sched-col-salary">Оклад (₽)</th>
+                            <th id="sched-col-bonus">Надбавка</th>
+                        </tr>
+                        <tr>
+                            <td>Генеральный директор</td>
+                            <td>150 000</td>
+                            <td>+30% за баланс</td>
+                        </tr>
+                        <tr>
+                            <td>Главный программист</td>
+                            <td>120 000</td>
+                            <td>+20% за чистоту кода</td>
+                        </tr>
+                        <tr>
+                            <td>Архивариус</td>
+                            <td>110 000</td>
+                            <td>+15% за хранение тайн</td>
+                        </tr>
+                        <tr>
+                            <td>Механик связи</td>
+                            <td>100 000</td>
+                            <td>+10% за скорость</td>
+                        </tr>
+                    </table>
+                    <p style="text-align: right; margin-top: 20px;"><strong>Утверждено:</strong> __________ /Царапкин В.А./</p>
+                </div>
+
+                <!-- ПВТР -->
+                <div class="scroll-doc">
+                    <h3 id="rules-title">Правила внутреннего трудового распорядка</h3>
+                    <p><em id="rules-desc">Для всех служителей Архива</em></p>
+                    <p>1. Рабочий день: с 10:00 до 18:00. Перерыв — на ритуал очищения.</p>
+                    <p>2. Запрещено:</p>
+                    <ul>
+                        <li>Разглашать внутренний код</li>
+                        <li>Запускать непроверенные процессы</li>
+                        <li>Оставлять следы вне системы</li>
+                    </ul>
+                    <p>3. Поощрения:</p>
+                    <ul>
+                        <li>За чистоту кода — допуск к Священному Исходнику</li>
+                        <li>За баланс — увеличение оклада</li>
+                    </ul>
+                    <p>4. Взыскания:</p>
+                    <ul>
+                        <li>Первая ошибка — предупреждение</li>
+                        <li>Вторая — исключение из Архива</li>
+                    </ul>
+                    <p style="text-align: right; margin-top: 20px;"><strong>Директор:</strong> __________ /Царапкин В.А./</p>
+                </div>
+
+                <!-- Положение о персданных -->
+                <div class="scroll-doc">
+                    <h3 id="data-title">Положение о персональных данных</h3>
+                    <p><em id="data-desc">Соответствие ФЗ №152-ФЗ</em></p>
+                    <p>1. <strong>Объект:</strong> ООО «00NexusByte»</p>
+                    <p>2. <strong>Цель сбора:</strong> Для управления компанией, связи, выплат</p>
+                    <p>3. <strong>Какие данные собираются:</strong></p>
+                    <ul>
+                        <li>ФИО, паспорт, ИНН</li>
+                        <li>Банковские карты (только для выплат)</li>
+                        <li>IP-адреса при входе в систему</li>
+                    </ul>
+                    <p>4. <strong>Хранение:</strong> Зашифровано. Ключи — у Генерального директора</p>
+                    <p>5. <strong>Обработка:</strong> Только с согласия. Без — минимум</p>
+                    <p>6. <strong>Передача:</strong> Запрещена без ритуала одобрения</p>
+                    <p>7. <strong>Права:</strong> Запрос, удаление, отзыв</p>
+                    <p>8. <strong>Ответственный:</strong> Архивариус — Торент Д.А.</p>
+                    <p style="text-align: right; margin-top: 20px;"><strong>Утверждено:</strong> __________ /Царапкин В.А./<br><em>21.11.2025</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Бухгалтерия -->
+        <section id="accounting" class="section">
+            <h2 id="accounting-title">Бухгалтерский учет</h2>
+            <p id="accounting-subtext">Цифровые свитки финансовой чистоты. Артефакты баланса и прозрачности.</p>
+
+            <!-- Счёт-фактура -->
+            <div class="scroll-doc">
+                <h3 id="invoice-title">Счёт-фактура №001/2025</h3>
+                <p><em id="invoice-desc">Выставлено ООО «00NexusByte»</em></p>
+                <p><strong>Покупатель:</strong> ООО «Феникс-Технолоджи», г. Москва</p>
+                <p><strong>Товар:</strong> Ноутбук Dell XPS 13 9315</p>
+                <p><strong>Сумма:</strong> 2 000 ₽</p>
+                <p><strong>НДС:</strong> не облагается (упрощёнка)</p>
+                <p style="text-align: right;"><strong>Подпись:</strong> __________ /Царапкин В.А./</p>
+            </div>
+
+            <!-- ТОРГ-12 -->
+            <div class="scroll-doc">
+                <h3 id="delivery-title">Товарная накладная (ТОРГ-12)</h3>
+                <p><em id="delivery-desc">№ 001/2025 от 21.11.2025</em></p>
+                <p><strong>Отправитель:</strong> ООО «00NexusByte»</p>
+                <p><strong>Получатель:</strong> ООО «Феникс-Технолоджи»</p>
+                <p><strong>Товар:</strong> Dell XPS 13 9315</p>
+                <p><strong>Кол-во:</strong> 1 шт.</p>
+                <p><strong>Сумма:</strong> 2 000 ₽</p>
+                <div style="display: flex; justify-content: space-around; margin-top: 20px;">
+                    <p><strong>Отпустил:</strong> __________ /Ревнивцев К.И./</p>
+                    <p><strong>Принял:</strong> __________ /Петров А.С./</p>
+                </div>
+            </div>
+
+            <!-- Акт выполненных работ -->
+            <div class="scroll-doc">
+                <h3 id="act-title">Акт оказанных услуг №001/2025</h3>
+                <p><em id="act-desc">г. Москва, 21.11.2025</em></p>
+                <p><strong>Заказчик:</strong> ООО «Феникс-Технолоджи»</p>
+                <p><strong>Исполнитель:</strong> ООО «00NexusByte»</p>
+                <p><strong>Услуга:</strong> Настройка системы NexusCore</p>
+                <p><strong>Стоимость:</strong> 10 000 ₽</p>
+                <p><strong>Претензий нет.</strong></p>
+                <div style="display: flex; justify-content: space-around; margin-top: 20px;">
+                    <p>__________ /Царапкин В.А./<br><em>Исполнитель</em></p>
+                    <p>__________ /Сидоров И.В./<br><em>Заказчик</em></p>
+                </div>
+            </div>
+
+            <!-- Платёжное поручение -->
+            <div class="scroll-doc">
+                <h3 id="payment-title">Платёжное поручение №001/2025</h3>
+                <p><em id="payment-desc">Альфа-Банк | 21.11.2025</em></p>
+                <p><strong>Плательщик:</strong> ООО «00NexusByte»</p>
+                <p><strong>ИНН:</strong> 7701234567</p>
+                <p><strong>Счёт:</strong> 407028100000000000001</p>
+                <p><strong>Получатель:</strong> ООО «Энерго-Сервис»</p>
+                <p><strong>Назначение:</strong> Оплата электроснабжения</p>
+                <p><strong>Сумма:</strong> 15 000 ₽</p>
+                <p><strong>Статус:</strong> <span style="color: var(--neon-red);">✅ Обработано</span></p>
+            </div>
+
+            <!-- Авансовый отчёт -->
+            <div class="scroll-doc">
+                <h3 id="advance-title">Авансовый отчёт №001/2025</h3>
+                <p><em id="advance-desc">Расход по командировке</em></p>
+                <p><strong>Сотрудник:</strong> Ревнивцев Константин Иванович</p>
+                <p><strong>Цель:</strong> IT-конференция «NexusCon 2025»</p>
+                <p><strong>Место:</strong> г. Санкт-Петербург</p>
+                <p><strong>Период:</strong> 15.11–17.11.2025</p>
+                <p><strong>Расходы:</strong></p>
+                <ul>
+                    <li>Авиабилет: 8 000 ₽</li>
+                    <li>Гостиница: 6 000 ₽</li>
+                    <li>Транспорт: 1 000 ₽</li>
+                </ul>
+                <p><strong>Итого:</strong> 15 000 ₽</p>
+                <p><strong>Приложены:</strong> оригиналы чеков</p>
+                <div style="display: flex; justify-content: space-around; margin-top: 20px;">
+                    <p><strong>Сдал:</strong> __________ /Ревнивцев К.И./<br><em>21.11.2025</em></p>
+                    <p><strong>Принял:</strong> __________ /Царапкин В.А./<br><em>22.11.2025</em></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2 id="contact-title">Контакты</h2>
+            <p id="contact-text">Свяжитесь с нами, как в старину — через цифровой почтовый ящик. Мы отвечаем в течение 24 часов, как только механический секретарь прочтёт ваше сообщение.</p>
+            
+            <!-- Секретная метка: Царапкин Альфа Банк -->
+            <div class="contact-secret">
+                <p><strong>Телефон:</strong> <span>8 988 974-40-84</span></p>
+                <p><em>— Царапкин, Альфа Банк</em></p>
+            </div>
+
+            <!-- Карта как артефакт -->
+            <div class="map-artifact">
+                <p><strong>Адрес:</strong> г. Москва, ул. Тверская, д. 15, стр. 1</p>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2244.766644242497!2d37.61789571525282!3d55.75742888052899!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a5b8f4b5b5b%3A0x82889e1f8e1f8e1f!2sTverskaya+St%2C+15%2C+Moscow%2C+Russia!5e0!3m2!1ru!2ru!4v1732105678901!5m2!1ru!2ru"
+                    width="100%" 
+                    height="300" 
+                    style="border:0; border-radius: 8px;"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 00NexusByte. Все права защищены. Все механизмы откалиброваны.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Генерация частиц
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.animationDelay = `${Math.random() * 15}s`;
+            particle.style.setProperty('--x', Math.random());
+            particlesContainer.appendChild(particle);
+        }
+
+        // Переключатель языков
+        const langBtns = document.querySelectorAll('.lang-btn');
+        const currentLang = localStorage.getItem('lang') || 'ru';
+        document.querySelector(`.lang-btn[data-lang="${currentLang}"]`).classList.add('active');
+
+        const translations = {
+            ru: {
+                subtitle: "Где древняя эстетика встречает будущее",
+                aboutTitle: "О нас",
+                aboutText1: "00NexusByte — это не просто производитель ноутбуков. Мы — цифровая манускриптная лаборатория.",
+                aboutText2: "Наши устройства — мост между эпохами. Каждое движение — часть ритуала.",
+                productsTitle: "Наши ноутбуки",
+                productsSubtext: "Каждый экземпляр — как артефакт из будущего.",
+                docsTitle: "Документация",
+                docsSubtext: "Архив сотрудников — имена, вписанные пером в ткань компании.",
+                internalTitle: "Внутренние организационно-распорядительные документы",
+                internalSubtext: "Архив, в котором рождается порядок. Свитки, регулирующие жизнь внутри компании.",
+                accountingTitle: "Бухгалтерский учет",
+                accountingSubtext: "Цифровые свитки финансовой чистоты. Артефакты баланса и прозрачности.",
+                contactTitle: "Контакты",
+                contactText: "Свяжитесь с нами, как в старину — через цифровой почтовый ящик. Мы отвечаем в течение 24 часов, как только механический секретарь прочтёт ваше сообщение.",
+                navAbout: "О компании",
+                navProducts: "Наши ноутбуки",
+                navInternal: "Внутренние документы",
+                navDocs: "Документация",
+                navAccounting: "Бухгалтерия",
+                navContact: "Контакты",
+                proc: "Процессор:",
+                cores: "Ядра/Потоки:",
+                freq: "Частота:",
+                ram: "ОЗУ:",
+                ramType: "Тип ОЗУ:",
+                storage: "Накопитель:",
+                ssd: "Объём SSD:",
+                hdd: "Объём HDD:",
+                gpu: "Видеокарта:",
+                vram: "VRAM:",
+                screen: "Экран:",
+                res: "Разрешение:",
+                panel: "Тип матрицы:",
+                refresh: "Частота:",
+                os: "ОС:",
+                weight: "Вес:",
+                batt: "Батарея:",
+                ports: "Порты:",
+                extra: "Дополнительно:",
+                price: "Цена:"
+            },
+            kk: {
+                subtitle: "Ескі эстетика менен болашақтың кездесуі",
+                aboutTitle: "Біз туралы",
+                aboutText1: "00NexusByte — тек ноутбук жасаушы емес. Біз — сандық манускрипт зертханасы.",
+                aboutText2: "Құрылғыларымыз — ғасырлар арасындағы көпір. Әр қозғалыс — ритуал.",
+                productsTitle: "Біздің ноутбуктарымыз",
+                productsSubtext: "Әр дана — болашақтан алынған артефакт.",
+                docsTitle: "Документация",
+                docsSubtext: "Қызметкерлер архиві — компания мәнеріне қолмен жазылған аттар.",
+                internalTitle: "Ішкі ұйымдастырушы-реттік құжаттар",
+                internalSubtext: "Реттік туындайтын архив. Компания ішіндегі өмірді реттейтін жазулар.",
+                accountingTitle: "Есеп беру",
+                accountingSubtext: "Қаржы тазалығының цифрлық жазулары. Тепе-теңдік пен ашықтық артефактілері.",
+                contactTitle: "Байланыс",
+                contactText: "Бізбен өткен ғасырлардағыдай байланысқа түсіңіз — сандық пошта арқылы. Хабарыңызды оқығаннан 24 сағат ішінде жауап береміз.",
+                navAbout: "Компания туралы",
+                navProducts: "Біздің ноутбуктарымыз",
+                navInternal: "Ішкі құжаттар",
+                navDocs: "Документация",
+                navAccounting: "Есеп",
+                navContact: "Байланыс",
+                proc: "Процессор:",
+                cores: "Ядролар/Терезелер:",
+                freq: "Жиілік:",
+                ram: "Жады (ОЗУ):",
+                ramType: "Жады түрі:",
+                storage: "Құрылғы:",
+                ssd: "SSD көлемі:",
+                hdd: "HDD көлемі:",
+                gpu: "Графикалық карта:",
+                vram: "VRAM:",
+                screen: "Экран:",
+                res: "Ажыратымдылық:",
+                panel: "Матрица түрі:",
+                refresh: "Жиілік:",
+                os: "Жүйе:",
+                weight: "Салмағы:",
+                batt: "Батарея:",
+                ports: "Порттар:",
+                extra: "Қосымша:",
+                price: "Баға:"
+            },
+            en: {
+                subtitle: "Where ancient aesthetics meet the future",
+                aboutTitle: "About Us",
+                aboutText1: "00NexusByte is not just a laptop manufacturer. We are a digital manuscript laboratory.",
+                aboutText2: "Our devices are bridges between eras. Every movement — part of a ritual.",
+                productsTitle: "Our Laptops",
+                productsSubtext: "Each unit — an artifact from the future.",
+                docsTitle: "Documentation",
+                docsSubtext: "The archive of personnel — names inscribed into the fabric of the company.",
+                internalTitle: "Internal Organizational Documents",
+                internalSubtext: "The archive where order is born. Scrolls regulating life inside the company.",
+                accountingTitle: "Accounting",
+                accountingSubtext: "Digital scrolls of financial purity. Artifacts of balance and transparency.",
+                contactTitle: "Contact",
+                contactText: "Contact us as in ancient times — through a digital mailbox. We reply within 24 hours after the mechanical secretary reads your message.",
+                navAbout: "About Company",
+                navProducts: "Our Laptops",
+                navInternal: "Internal Docs",
+                navDocs: "Documentation",
+                navAccounting: "Accounting",
+                navContact: "Contact",
+                proc: "Processor:",
+                cores: "Cores/Threads:",
+                freq: "Frequency:",
+                ram: "RAM:",
+                ramType: "RAM Type:",
+                storage: "Storage:",
+                ssd: "SSD Volume:",
+                hdd: "HDD Volume:",
+                gpu: "Graphics Card:",
+                vram: "VRAM:",
+                screen: "Display:",
+                res: "Resolution:",
+                panel: "Panel Type:",
+                refresh: "Refresh Rate:",
+                os: "OS:",
+                weight: "Weight:",
+                batt: "Battery:",
+                ports: "Ports:",
+                extra: "Additional:",
+                price: "Price:"
+            },
+            zh: {
+                subtitle: "古老美学与未来的交汇",
+                aboutTitle: "关于我们",
+                aboutText1: "00NexusByte 不仅是笔记本制造商。我们是数字手稿实验室。",
+                aboutText2: "我们的设备是时代之间的桥梁。每个动作都是仪式的一部分。",
+                productsTitle: "我们的笔记本",
+                productsSubtext: "每一台都是来自未来的文物。",
+                docsTitle: "文档",
+                docsSubtext: "员工档案 —— 名字以笔墨镌刻于公司之肌理。",
+                internalTitle: "内部组织管理文件",
+                internalSubtext: "秩序诞生的档案。规范公司内部生活的卷轴。",
+                accountingTitle: "会计核算",
+                accountingSubtext: "财务纯净的数字卷轴。平衡与透明的文物。",
+                contactTitle: "联系我们",
+                contactText: "请像古人一样联系我们——通过数字邮箱。机械书记员读取信息后，24小时内回复。",
+                navAbout: "关于公司",
+                navProducts: "我们的笔记本",
+                navInternal: "内部文件",
+                navDocs: "文档",
+                navAccounting: "会计",
+                navContact: "联系我们",
+                proc: "处理器:",
+                cores: "核心/线程:",
+                freq: "频率:",
+                ram: "内存:",
+                ramType: "内存类型:",
+                storage: "存储:",
+                ssd: "SSD容量:",
+                hdd: "HDD容量:",
+                gpu: "显卡:",
+                vram: "显存:",
+                screen: "屏幕:",
+                res: "分辨率:",
+                panel: "屏幕类型:",
+                refresh: "刷新率:",
+                os: "操作系统:",
+                weight: "重量:",
+                batt: "电池:",
+                ports: "接口:",
+                extra: "附加功能:",
+                price: "价格:"
+            }
+        };
+
+        function applyLanguage(lang) {
+            const t = translations[lang];
+            document.getElementById('subtitle').textContent = t.subtitle;
+            document.getElementById('about-title').textContent = t.aboutTitle;
+            document.getElementById('about-text1').textContent = t.aboutText1;
+            document.getElementById('about-text2').textContent = t.aboutText2;
+            document.getElementById('products-title').textContent = t.productsTitle;
+            document.getElementById('products-subtext').textContent = t.productsSubtext;
+            document.getElementById('docs-title').textContent = t.docsTitle;
+            document.getElementById('docs-subtext').textContent = t.docsSubtext;
+            document.getElementById('internal-title').textContent = t.internalTitle;
+            document.getElementById('internal-subtext').textContent = t.internalSubtext;
+            document.getElementById('accounting-title').textContent = t.accountingTitle;
+            document.getElementById('accounting-subtext').textContent = t.accountingSubtext;
+            document.getElementById('contact-title').textContent = t.contactTitle;
+            document.getElementById('contact-text').textContent = t.contactText;
+
+            document.getElementById('nav-about').textContent = t.navAbout;
+            document.getElementById('nav-products').textContent = t.navProducts;
+            document.getElementById('nav-internal').textContent = t.navInternal;
+            document.getElementById('nav-docs').textContent = t.navDocs;
+            document.getElementById('nav-accounting').textContent = t.navAccounting;
+            document.getElementById('nav-contact').textContent = t.navContact;
+
+            document.querySelectorAll('[id$="-proc"]').forEach(el => el.textContent = t.proc);
+            document.querySelectorAll('[id$="-cores"]').forEach(el => el.textContent = t.cores);
+            document.querySelectorAll('[id$="-freq"]').forEach(el => el.textContent = t.freq);
+            document.querySelectorAll('[id$="-ram"]').forEach(el => el.textContent = t.ram);
+            document.querySelectorAll('[id$="-ramType"]').forEach(el => el.textContent = t.ramType);
+            document.querySelectorAll('[id$="-storage"]').forEach(el => el.textContent = t.storage);
+            document.querySelectorAll('[id$="-ssd"]').forEach(el => el.textContent = t.ssd);
+            document.querySelectorAll('[id$="-hdd"]').forEach(el => el.textContent = t.hdd);
+            document.querySelectorAll('[id$="-gpu"]').forEach(el => el.textContent = t.gpu);
+            document.querySelectorAll('[id$="-vram"]').forEach(el => el.textContent = t.vram);
+            document.querySelectorAll('[id$="-screen"]').forEach(el => el.textContent = t.screen);
+            document.querySelectorAll('[id$="-res"]').forEach(el => el.textContent = t.res);
+            document.querySelectorAll('[id$="-panel"]').forEach(el => el.textContent = t.panel);
+            document.querySelectorAll('[id$="-refresh"]').forEach(el => el.textContent = t.refresh);
+            document.querySelectorAll('[id$="-os"]').forEach(el => el.textContent = t.os);
+            document.querySelectorAll('[id$="-weight"]').forEach(el => el.textContent = t.weight);
+            document.querySelectorAll('[id$="-batt"]').forEach(el => el.textContent = t.batt);
+            document.querySelectorAll('[id$="-ports"]').forEach(el => el.textContent = t.ports);
+            document.querySelectorAll('[id$="-extra"]').forEach(el => el.textContent = t.extra);
+            document.querySelectorAll('[id$="-price"]').forEach(el => el.textContent = t.price);
+
+            localStorage.setItem('lang', lang);
+        }
+
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                langBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                applyLanguage(btn.dataset.lang);
+            });
+        });
+
+        applyLanguage(currentLang);
+
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetSection.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
